@@ -202,15 +202,13 @@ amplitude = df["amplitude_uv"].to_numpy()
 
 def estimate_parameters(freq, amp):
 
+    # Frequency parameters
     f0 = np.mean(freq)
     sigma_f = np.std(freq, ddof=1)
 
-    log_amp = np.log(amp)
-    sigma_A = np.std(log_amp, ddof=1)
-
-    A0 = np.exp(
-        np.mean(log_amp) + sigma_A**2 / 2
-    )
+    # Amplitude parameters (linear mapping)
+    A0 = np.mean(amp)
+    sigma_A = np.std(amp, ddof=1) / A0
 
     return f0, sigma_f, A0, sigma_A
 
@@ -269,7 +267,7 @@ axes[0].axvline(
     f0,
     color="orange",
     linestyle="--",
-    label=f"Mean = {f0:.3f} Hz"
+    label=f"f0 = {f0:.3f} Hz"
 )
 axes[0].set_xlabel("Cycle frequency (Hz)")
 axes[0].set_ylabel("Probability density")

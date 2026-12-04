@@ -40,11 +40,11 @@ def smooth_noise():
     return filtered
 
 # Frequency modulation
-frequency = np.clip(f0 + sigma_f * smooth_noise(), 0.5, 1.0)
+frequency = f0 + sigma_f * smooth_noise()
 phase = 2 * np.pi * cumulative_trapezoid(frequency, t, initial=0)
 
 # Amplitude modulation (independent random process)
-amplitude = A0 * np.exp(sigma_A * smooth_noise() - sigma_A**2 / 2)
+amplitude = A0 * (1 + sigma_A * smooth_noise())
 
 # Synthetic EEG
 eeg = amplitude * np.cos(phase)
